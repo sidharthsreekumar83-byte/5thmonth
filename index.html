@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Liya 💖</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+/* Canvas */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* Center UI */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    z-index: 2;
+}
+
+/* Name */
+.name {
+    font-size: 36px;
+    color: #ff4d6d;
+    opacity: 0;
+    transition: 2s;
+    text-shadow: 0 0 30px #ff4d6d;
+}
+
+/* Message */
+.message {
+    margin-top: 20px;
+    max-width: 300px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 1s;
+}
+
+/* Button */
+button {
+    margin-top: 30px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="screen">
+    <div id="name" class="name">Liya 💖</div>
+    <div id="msg" class="message"></div>
+    <button id="btn" onclick="next()" style="display:none;">Continue</button>
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b0b7d.mp3">
+</audio>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+/* Stars */
+let stars = [];
+for(let i=0;i<150;i++){
+    stars.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*1.5,
+        d: Math.random()*0.5
+    });
+}
+
+/* Shooting stars */
+let shootingStars = [];
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "white";
+    stars.forEach(s=>{
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.fill();
+
+        s.y += s.d;
+        if(s.y > canvas.height){
+            s.y = 0;
+            s.x = Math.random()*canvas.width;
+        }
+    });
+
+    shootingStars.forEach((s,i)=>{
+        ctx.strokeStyle = "white";
+        ctx.beginPath();
+        ctx.moveTo(s.x,s.y);
+        ctx.lineTo(s.x-50,s.y+20);
+        ctx.stroke();
+
+        s.x += 10;
+        s.y -= 5;
+
+        if(s.x > canvas.width){
+            shootingStars.splice(i,1);
+        }
+    });
+
+    requestAnimationFrame(draw);
+}
+draw();
+
+/* Tap = shooting star */
+canvas.addEventListener("click", ()=>{
+    shootingStars.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height/2
+    });
+});
+
+/* Messages */
+const messages = [
+"5 months… not just time, but moments that changed me.",
+
+"Somewhere between everything… you became my peace.",
+
+"I know I hurt you… and I regret it deeply.",
+
+"But you stayed… and I’ll never take that lightly again.",
+
+"I don’t have everything figured out…",
+
+"But I know I don’t want to lose you.",
+
+"I’m not promising perfection…",
+
+"But I promise effort, every single day.",
+
+"Step by step… I’ll prove it to you.",
+
+"Happy 5 months, Liya 💖"
+];
+
+let i = 0;
+const nameEl = document.getElementById("name");
+const msgEl = document.getElementById("msg");
+const btn = document.getElementById("btn");
+const music = document.getElementById("music");
+
+/* Start */
+document.body.addEventListener("click", function start(){
+    music.play();
+
+    nameEl.style.opacity = 1;
+
+    setTimeout(()=>{
+        msgEl.innerText = messages[i];
+        msgEl.style.opacity = 1;
+        msgEl.style.transform = "translateY(0)";
+        btn.style.display = "inline-block";
+    },2000);
+
+    document.body.removeEventListener("click", start);
+});
+
+/* Next */
+function next(){
+    msgEl.style.opacity = 0;
+
+    setTimeout(()=>{
+        i++;
+        if(i < messages.length){
+            msgEl.innerText = messages[i];
+            msgEl.style.opacity = 1;
+        } else {
+            btn.style.display = "none";
+        }
+    },400);
+}
+</script>
+
+</body>
+</html>
